@@ -1,0 +1,88 @@
+#root { min-height: 100vh; }
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: 43.85% 56.15%; }
+.brand-panel { background: #192d32; color: #fff; min-height: 100vh; padding: 52px clamp(36px, 3.3vw, 68px) 52px; display: flex; flex-direction: column; }
+.wordmark { color: white; text-decoration: none; font-size: 38px; line-height: 1; font-weight: 700; letter-spacing: -1.7px; }
+.wordmark span { color: #9bd1c3; }
+.brand-copy { margin-top: 112px; }
+.brand-copy h1 { font-size: clamp(38px, 2.85vw, 56px); line-height: 1.3; letter-spacing: -1.2px; margin: 0; color: #fff; font-weight: 600; }
+.brand-copy p { color: #b7c8c7; font-size: 22px; line-height: 1.7; margin: 44px 0 0; }
+.brand-bottom { margin-top: auto; }
+.brand-card { background: #e8f4f1; color: #127366; border-radius: 14px; padding: 28px 34px 26px; }
+.brand-card h2 { font-size: 28px; margin: 0 0 14px; letter-spacing: -.5px; }
+.brand-card p { font-size: 18px; line-height: 1.6; margin: 0; }
+.brand-caption { display: block; margin-top: 62px; color: #c0d0ce; font-size: 13px; font-weight: 600; }
+.form-panel { display: flex; justify-content: center; padding: 90px 56px 64px; }
+.form-wrap { width: min(100%, 728px); }
+.eyebrow { color: #11796c; font-weight: 600; margin: 8px 0 26px; font-size: 15px; }
+.form-title { color: #192d32; font-size: 48px; line-height: 1.25; letter-spacing: -1.2px; margin: 0; font-weight: 600; }
+.form-subtitle { color: #718389; font-size: 20px; margin: 25px 0 48px; }
+.role-picker { border: 0; margin: 0 0 42px; padding: 0; }
+.role-picker legend { font-weight: 600; padding: 0 0 18px; }
+.role-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.role-card { min-height: 124px; text-align: left; position: relative; padding: 20px 22px; border: 1px solid #dce3e4; border-radius: 12px; color: #1d3035; background: #fff; cursor: pointer; transition: border-color .18s, background .18s, box-shadow .18s; }
+.role-card:hover { border-color: #148477; }
+.role-card:disabled { cursor: default; }
+.role-card:disabled:hover { border-color: #dce3e4; }
+.role-card.selected { border: 1.5px solid #11796c; background: #e8f4f1; color: #11796c; box-shadow: inset 0 0 0 1px #11796c; }
+.role-title { display: block; font-size: 20px; font-weight: 600; padding-right: 18px; }
+.role-description { display: block; color: #718389; font-size: 14px; line-height: 1.5; margin-top: 12px; }
+.selected .role-description { color: #177c70; }
+.checkmark { position: absolute; top: 21px; right: 20px; font-weight: 700; }
+.field-label { display: block; color: #20353a; font-weight: 500; margin-bottom: 24px; }
+.field-label > input, .password-wrap input { width: 100%; height: 68px; border: 1px solid #d9e1e3; border-radius: 10px; padding: 0 20px; color: #1d3035; background: #fff; outline: none; margin-top: 14px; box-shadow: 0 1px 2px #142f3310; }
+.field-label input::placeholder { color: #7a8b90; opacity: 1; }
+.field-label > input:focus, .password-wrap input:focus { border-color: #12796d; box-shadow: 0 0 0 3px #12796d1a; }
+.password-wrap { display: block; position: relative; }
+.password-wrap input { padding-right: 62px; }
+.password-toggle { position: absolute; right: 18px; top: 29px; width: 32px; height: 38px; border: 0; background: transparent; padding: 5px; color: #718389; cursor: pointer; }
+.password-toggle svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hint { display: block; margin-top: 10px; color: #7b8b90; font-size: 14px; font-weight: 400; }
+.terms { display: flex; align-items: center; gap: 16px; margin: 40px 0 36px; color: #77898e; font-size: 15px; }
+.terms input { appearance: none; width: 24px; height: 24px; border: 1.5px solid #809297; border-radius: 5px; margin: 0; flex: 0 0 auto; cursor: pointer; }
+.terms input:checked { background: #12796d; border-color: #12796d; box-shadow: inset 0 0 0 5px white; }
+.terms a { color: inherit; text-underline-offset: 2px; }
+.submit-button { width: 100%; height: 68px; border: 0; border-radius: 11px; background: #137366; color: white; font-size: 17px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; transition: background .2s, transform .2s; }
+.submit-button:hover { background: #0c6257; }
+.submit-button:active { transform: translateY(1px); }
+.form-message { margin: 14px 0 0; color: #11796c; font-size: 14px; text-align: center; }
+.switch-auth { color: #7a8b90; text-align: center; margin: 36px 0 0; }
+.switch-auth button { border: 0; background: transparent; color: #11796c; font-weight: 600; margin-left: 78px; cursor: pointer; }
+.privacy-note { color: #849398; font-size: 14px; text-align: center; margin: 34px 0 0; }
+
+@media (max-width: 1120px) {
+  .auth-page { grid-template-columns: 40% 60%; }
+  .brand-panel { padding-inline: 36px; }
+  .brand-copy { margin-top: 86px; }
+  .brand-copy p { font-size: 18px; }
+  .brand-card { padding: 24px; }
+  .brand-card h2 { font-size: 23px; }
+  .brand-card p { font-size: 15px; }
+  .form-panel { padding-inline: 42px; }
+  .role-options { gap: 10px; }
+  .role-card { padding: 18px 14px; }
+  .role-title { font-size: 17px; }
+  .role-description { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .auth-page { display: block; }
+  .brand-panel { min-height: auto; padding: 25px 25px 30px; }
+  .wordmark { font-size: 31px; }
+  .brand-copy { margin-top: 42px; }
+  .brand-copy h1 { font-size: 34px; line-height: 1.2; }
+  .brand-copy p { font-size: 16px; margin-top: 18px; line-height: 1.55; }
+  .brand-bottom { display: none; }
+  .desktop-break { display: none; }
+  .form-panel { padding: 38px 25px 56px; }
+  .eyebrow { margin-top: 0; margin-bottom: 16px; font-size: 13px; }
+  .form-title { font-size: 36px; }
+  .form-subtitle { font-size: 17px; margin: 14px 0 32px; }
+  .role-picker { margin-bottom: 30px; }
+  .role-options { grid-template-columns: 1fr; gap: 10px; }
+  .role-card { min-height: 86px; padding: 15px 18px; }
+  .role-title { font-size: 17px; }
+  .role-description { margin-top: 4px; }
+  .field-label > input, .password-wrap input { height: 58px; }
+  .password-toggle { top: 24px; }
+  .terms { align-items: flex-start; gap: 12px; line-height: 1.5; margin: 30px 0; }
+  .switch-auth button { margin-left: 18px; }
+}
