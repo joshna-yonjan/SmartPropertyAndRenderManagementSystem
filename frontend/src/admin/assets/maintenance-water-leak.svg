@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="18" fill="#EEF4F2"/>
+  <path d="M0 247h640v113H0z" fill="#DCE8E4"/>
+  <path d="M0 235h640" stroke="#C9D8D3" stroke-width="8"/>
+  <path d="M176 111h286v115H176z" fill="#F9FBFA" stroke="#D6E1DE" stroke-width="5"/>
+  <path d="M188 124h261v87H188z" fill="#E8F0ED"/>
+  <path d="M184 227h268" stroke="#93A7A2" stroke-width="9" stroke-linecap="round"/>
+  <path d="M368 227v25c0 11 9 20 20 20h27" stroke="#7D9290" stroke-width="8" stroke-linecap="round"/>
+  <path d="M415 275c0 13-9 22-20 22s-20-9-20-22c0-8 9-21 20-34 11 13 20 26 20 34Z" fill="#66AFA2"/>
+  <path d="M416 287c-7 7-14 10-22 10" stroke="#DDF0EB" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="132" cy="93" r="30" fill="#DDECE7"/>
+  <path d="M132 76c8 11 13 18 13 25a13 13 0 1 1-26 0c0-7 5-14 13-25Z" fill="#5A9F91"/>
+  <text x="320" y="331" fill="#718783" font-family="Arial,sans-serif" font-size="16" letter-spacing="2" text-anchor="middle">FICTIONAL ISSUE PREVIEW</text>
+</svg>

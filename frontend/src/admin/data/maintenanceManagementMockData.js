@@ -1,0 +1,270 @@
+import electricalImage from '../assets/maintenance-electrical.svg'
+import repairImage from '../assets/maintenance-repair.svg'
+import waterLeakImage from '../assets/maintenance-water-leak.svg'
+import { initialMockRentalAgreements } from './rentalAgreementsMockData.js'
+
+const agreementRecords = new Map(initialMockRentalAgreements.map((agreement) => [agreement.id, agreement]))
+
+const imageByCategory = {
+  Plumbing: waterLeakImage,
+  Electrical: electricalImage,
+  'Water supply': waterLeakImage,
+  'Structural issues': repairImage,
+  Appliances: electricalImage,
+  'General repairs': repairImage,
+  'Pest control': repairImage,
+  Other: repairImage,
+}
+
+const issueCases = [
+  {
+    id: 'MNT-2026-001',
+    agreementId: 'AGR-2026-001',
+    title: 'Water leaking beneath the kitchen sink',
+    category: 'Plumbing',
+    priority: 'Urgent',
+    status: 'Open',
+    submittedAt: '2026-12-13T09:10:00+05:45',
+    updatedAt: '2026-12-17T08:30:00+05:45',
+    description: 'A steady leak has appeared beneath the kitchen sink and the cabinet base is damp. The tenant has placed a container underneath and asks the owner to arrange an inspection soon.',
+    photos: [{ label: 'Illustrative under-sink leak', image: waterLeakImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-12-13T09:10:00+05:45', actor: 'Tenant (mock)', message: 'Reported a persistent leak beneath the kitchen sink.' },
+      { action: 'Priority updated to Urgent', at: '2026-12-17T08:30:00+05:45', actor: 'Property owner (mock)', message: 'Leak remains active; inspection requested.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-002',
+    agreementId: 'AGR-2026-002',
+    title: 'Loose socket beside the living-room doorway',
+    category: 'Electrical',
+    priority: 'Urgent',
+    status: 'In Progress',
+    submittedAt: '2026-12-10T11:25:00+05:45',
+    updatedAt: '2026-12-16T15:40:00+05:45',
+    description: 'The socket plate moves when unplugging a device. The tenant has stopped using it. The owner has arranged for a qualified electrician to inspect the fitting.',
+    photos: [{ label: 'Illustrative loose wall socket', image: electricalImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-12-10T11:25:00+05:45', actor: 'Tenant (mock)', message: 'Reported a loose socket and stopped using the outlet.' },
+      { action: 'Request acknowledged', at: '2026-12-11T09:15:00+05:45', actor: 'Property owner (mock)', message: 'Owner acknowledged the electrical concern.' },
+      { action: 'Repair arranged', at: '2026-12-13T13:00:00+05:45', actor: 'Property owner (mock)', message: 'A qualified electrician visit was arranged.' },
+      { action: 'Visit pending', at: '2026-12-16T15:40:00+05:45', actor: 'Property owner (mock)', message: 'Awaiting the scheduled inspection.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-003',
+    agreementId: 'AGR-2026-001',
+    title: 'Low water pressure in the bathroom',
+    category: 'Water supply',
+    priority: 'High',
+    status: 'Awaiting Tenant Confirmation',
+    submittedAt: '2026-12-05T07:45:00+05:45',
+    updatedAt: '2026-12-15T12:20:00+05:45',
+    description: 'Water pressure in the bathroom dropped noticeably. The owner arranged a tank and valve check; the owner reports that the adjustment is complete and is waiting for the tenant to confirm service is restored.',
+    photos: [{ label: 'Illustrative water supply issue', image: waterLeakImage }],
+    resolution: {
+      summary: 'The owner reports that the supply valve was adjusted and the tank line checked.',
+      resolvedAt: '2026-12-15T12:20:00+05:45',
+      tenantConfirmation: 'pending',
+    },
+    events: [
+      { action: 'Request submitted', at: '2026-12-05T07:45:00+05:45', actor: 'Tenant (mock)', message: 'Reported reduced bathroom water pressure.' },
+      { action: 'Request acknowledged', at: '2026-12-05T14:10:00+05:45', actor: 'Property owner (mock)', message: 'Owner acknowledged the water supply concern.' },
+      { action: 'Owner reported repair complete', at: '2026-12-15T12:20:00+05:45', actor: 'Property owner (mock)', message: 'Tenant confirmation is still pending; this is not marked resolved.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-004',
+    agreementId: 'AGR-2026-002',
+    title: 'Refrigerator not maintaining a cool temperature',
+    category: 'Appliances',
+    priority: 'Medium',
+    status: 'Resolved',
+    submittedAt: '2026-11-20T08:20:00+05:45',
+    updatedAt: '2026-12-01T10:35:00+05:45',
+    description: 'The refrigerator was not keeping food cool. The owner arranged an appliance check and the tenant confirmed that the appliance is working again.',
+    photos: [{ label: 'Illustrative appliance concern', image: electricalImage }],
+    resolution: {
+      summary: 'Owner reports a thermostat adjustment and inspection. Tenant confirmed the refrigerator is cooling normally.',
+      resolvedAt: '2026-12-01T10:35:00+05:45',
+      tenantConfirmation: 'confirmed',
+    },
+    events: [
+      { action: 'Request submitted', at: '2026-11-20T08:20:00+05:45', actor: 'Tenant (mock)', message: 'Reported refrigerator cooling issue.' },
+      { action: 'Appliance check arranged', at: '2026-11-22T11:00:00+05:45', actor: 'Property owner (mock)', message: 'Owner arranged an appliance inspection.' },
+      { action: 'Repair reported complete', at: '2026-11-29T16:30:00+05:45', actor: 'Property owner (mock)', message: 'Owner reported a thermostat adjustment.' },
+      { action: 'Tenant confirmed resolution', at: '2026-12-01T10:35:00+05:45', actor: 'Tenant (mock)', message: 'Tenant confirmed the refrigerator is cooling normally.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-005',
+    agreementId: 'AGR-2026-001',
+    title: 'Crack in the bedroom wall near the window',
+    category: 'Structural issues',
+    priority: 'High',
+    status: 'Open',
+    submittedAt: '2026-12-15T16:05:00+05:45',
+    updatedAt: '2026-12-16T09:20:00+05:45',
+    description: 'A new hairline crack is visible near the bedroom window. The tenant has submitted an illustrative preview and requests an owner inspection to determine whether it needs repair.',
+    photos: [{ label: 'Illustrative wall crack', image: repairImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-12-15T16:05:00+05:45', actor: 'Tenant (mock)', message: 'Reported a new crack near the bedroom window.' },
+      { action: 'Additional details added', at: '2026-12-16T09:20:00+05:45', actor: 'Tenant (mock)', message: 'The crack is described as hairline; owner inspection is pending.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-006',
+    agreementId: 'AGR-2026-002',
+    title: 'Bedroom door latch is difficult to close',
+    category: 'General repairs',
+    priority: 'Low',
+    status: 'Acknowledged',
+    submittedAt: '2026-12-02T10:40:00+05:45',
+    updatedAt: '2026-12-05T14:00:00+05:45',
+    description: 'The bedroom door latch sticks unless the door is lifted slightly. The tenant can still close the door but has asked the owner to arrange a routine adjustment.',
+    photos: [{ label: 'Illustrative door repair', image: repairImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-12-02T10:40:00+05:45', actor: 'Tenant (mock)', message: 'Reported a sticking bedroom door latch.' },
+      { action: 'Request acknowledged', at: '2026-12-05T14:00:00+05:45', actor: 'Property owner (mock)', message: 'Owner acknowledged the request; repair scheduling is pending.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-007',
+    agreementId: 'AGR-2026-001',
+    title: 'Pest activity reported near the pantry',
+    category: 'Pest control',
+    priority: 'High',
+    status: 'In Progress',
+    submittedAt: '2026-11-28T18:15:00+05:45',
+    updatedAt: '2026-12-10T09:00:00+05:45',
+    description: 'The tenant noticed signs of pest activity near the pantry. The owner arranged a fictional pest-control visit; the follow-up inspection has not yet been recorded.',
+    photos: [{ label: 'Illustrative pest control issue', image: repairImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-11-28T18:15:00+05:45', actor: 'Tenant (mock)', message: 'Reported pest activity near the pantry.' },
+      { action: 'Request acknowledged', at: '2026-11-29T10:20:00+05:45', actor: 'Property owner (mock)', message: 'Owner acknowledged and arranged an inspection.' },
+      { action: 'Treatment arranged', at: '2026-12-02T13:35:00+05:45', actor: 'Property owner (mock)', message: 'A fictional pest-control visit was recorded.' },
+      { action: 'Follow-up pending', at: '2026-12-10T09:00:00+05:45', actor: 'Property owner (mock)', message: 'No tenant confirmation or follow-up inspection is recorded yet.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-008',
+    agreementId: 'AGR-2026-001',
+    title: 'Request to inspect a noisy water meter',
+    category: 'Other',
+    priority: 'Medium',
+    status: 'Cancelled',
+    submittedAt: '2026-12-14T08:30:00+05:45',
+    updatedAt: '2026-12-16T11:10:00+05:45',
+    description: 'The tenant requested a check after hearing intermittent noise near the water meter. The issue stopped before an inspection was arranged.',
+    photos: [{ label: 'Illustrative meter inspection', image: waterLeakImage }],
+    cancellationReason: 'Tenant reported that the noise stopped and asked to close the request without a repair visit.',
+    events: [
+      { action: 'Request submitted', at: '2026-12-14T08:30:00+05:45', actor: 'Tenant (mock)', message: 'Requested an inspection of an intermittent meter noise.' },
+      { action: 'Request cancelled', at: '2026-12-16T11:10:00+05:45', actor: 'Tenant (mock)', message: 'Tenant reported that the noise stopped.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-009',
+    agreementId: 'AGR-2026-006',
+    title: 'Water tank float valve was sticking',
+    category: 'Water supply',
+    priority: 'Medium',
+    status: 'Resolved',
+    submittedAt: '2026-11-02T07:20:00+05:45',
+    updatedAt: '2026-11-08T15:30:00+05:45',
+    description: 'The tenant reported that the tank float valve was sticking and water was intermittently overflowing. The owner arranged a valve adjustment and the tenant confirmed normal operation.',
+    photos: [{ label: 'Illustrative tank valve concern', image: waterLeakImage }],
+    resolution: {
+      summary: 'The owner reports that the float valve was adjusted. Tenant confirmed normal tank operation.',
+      resolvedAt: '2026-11-08T15:30:00+05:45',
+      tenantConfirmation: 'confirmed',
+    },
+    events: [
+      { action: 'Request submitted', at: '2026-11-02T07:20:00+05:45', actor: 'Tenant (mock)', message: 'Reported intermittent water tank overflow.' },
+      { action: 'Valve adjustment arranged', at: '2026-11-04T10:00:00+05:45', actor: 'Property owner (mock)', message: 'Owner arranged a float valve adjustment.' },
+      { action: 'Tenant confirmed resolution', at: '2026-11-08T15:30:00+05:45', actor: 'Tenant (mock)', message: 'Tenant confirmed normal operation.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-010',
+    agreementId: 'AGR-2026-002',
+    title: 'Light switch intermittently stops responding',
+    category: 'Electrical',
+    priority: 'High',
+    status: 'Awaiting Tenant Confirmation',
+    submittedAt: '2026-10-12T12:10:00+05:45',
+    updatedAt: '2026-10-20T16:45:00+05:45',
+    description: 'The tenant reported that a hallway light switch worked intermittently. The owner reports a replacement switch was installed and is waiting for tenant confirmation.',
+    photos: [{ label: 'Illustrative switch repair', image: electricalImage }],
+    resolution: {
+      summary: 'Owner reports that the switch was replaced. Tenant confirmation is still outstanding.',
+      resolvedAt: '2026-10-20T16:45:00+05:45',
+      tenantConfirmation: 'pending',
+    },
+    events: [
+      { action: 'Request submitted', at: '2026-10-12T12:10:00+05:45', actor: 'Tenant (mock)', message: 'Reported an intermittent hallway switch.' },
+      { action: 'Repair arranged', at: '2026-10-15T09:20:00+05:45', actor: 'Property owner (mock)', message: 'Owner arranged a switch replacement.' },
+      { action: 'Owner reported repair complete', at: '2026-10-20T16:45:00+05:45', actor: 'Property owner (mock)', message: 'Awaiting tenant confirmation; request remains unresolved.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-011',
+    agreementId: 'AGR-2026-001',
+    title: 'Cracked bathroom tile near the shower',
+    category: 'Structural issues',
+    priority: 'Low',
+    status: 'Open',
+    submittedAt: '2026-12-16T13:25:00+05:45',
+    updatedAt: '2026-12-16T13:25:00+05:45',
+    description: 'One tile near the shower appears cracked. The tenant has asked the owner to assess it during a routine repair visit.',
+    photos: [{ label: 'Illustrative bathroom tile repair', image: repairImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-12-16T13:25:00+05:45', actor: 'Tenant (mock)', message: 'Reported a cracked tile near the shower.' },
+    ],
+  },
+  {
+    id: 'MNT-2026-012',
+    agreementId: 'AGR-2026-002',
+    title: 'Dripping tap in the utility area',
+    category: 'Plumbing',
+    priority: 'Urgent',
+    status: 'In Progress',
+    submittedAt: '2026-11-04T06:50:00+05:45',
+    updatedAt: '2026-12-12T10:05:00+05:45',
+    description: 'A utility-area tap continues to drip after being turned off. The owner arranged a plumbing visit; a follow-up check is still pending.',
+    photos: [{ label: 'Illustrative dripping tap', image: waterLeakImage }],
+    events: [
+      { action: 'Request submitted', at: '2026-11-04T06:50:00+05:45', actor: 'Tenant (mock)', message: 'Reported a persistent dripping tap.' },
+      { action: 'Request acknowledged', at: '2026-11-04T12:00:00+05:45', actor: 'Property owner (mock)', message: 'Owner acknowledged and arranged a visit.' },
+      { action: 'Repair visit recorded', at: '2026-11-08T11:20:00+05:45', actor: 'Property owner (mock)', message: 'Owner reported a preliminary plumbing adjustment.' },
+      { action: 'Follow-up pending', at: '2026-12-12T10:05:00+05:45', actor: 'Property owner (mock)', message: 'The issue was reported as ongoing; a follow-up inspection is pending.' },
+    ],
+  },
+]
+
+export const initialMockMaintenanceRequests = issueCases.map((issue) => {
+  const agreement = agreementRecords.get(issue.agreementId)
+  if (!agreement) {
+    throw new Error(`Missing rental agreement for maintenance request ${issue.id}`)
+  }
+
+  const events = issue.events.map((event, index) => ({
+    id: `${issue.id}-event-${index + 1}`,
+    ...event,
+  }))
+
+  return {
+    ...issue,
+    agreement,
+    property: agreement.property,
+    tenant: agreement.tenant,
+    owner: agreement.owner,
+    photos: issue.photos.map((photo) => ({ ...photo, image: photo.image || imageByCategory[issue.category] })),
+    resolution: issue.resolution || null,
+    reviewStatus: 'none',
+    reviewFlaggedAt: null,
+    escalations: [],
+    adminNotes: [],
+    history: events,
+  }
+})
