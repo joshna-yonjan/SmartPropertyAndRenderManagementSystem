@@ -1,4 +1,7 @@
+import { createRequests } from '../data/aiMockData.js'
 import { useState } from 'react'
+import { createComplaints } from '../data/complaintsMockData.js'
+import { initialMockUsers } from '../data/userManagementMockData.js'
 import AdminMockDataContext from './AdminMockDataContext.js'
 import { initialMockPropertyListings } from '../data/propertyListingsMockData.js'
 import { initialMockPropertyOwners } from '../data/propertyOwnersMockData.js'
@@ -25,6 +28,9 @@ function getActionDetails(action, message) {
 }
 
 export function AdminMockDataProvider({ children }) {
+  const [aiRequests, setAiRequests] = useState(createRequests)
+  const [complaints, setComplaints] = useState(createComplaints)
+  const [users, setUsers] = useState(initialMockUsers)
   const [owners, setOwners] = useState(initialMockPropertyOwners)
   const [listings, setListings] = useState(initialMockPropertyListings)
   const [verificationRequests, setVerificationRequests] = useState(initialMockVerificationRequests)
@@ -84,6 +90,8 @@ export function AdminMockDataProvider({ children }) {
 
   return (
     <AdminMockDataContext.Provider value={{
+      aiRequests, setAiRequests,
+      complaints, setComplaints, users, setUsers,
       owners,
       listings,
       setListings,

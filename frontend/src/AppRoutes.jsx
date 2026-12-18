@@ -4,7 +4,9 @@ import App from './App.jsx'
 
 const AdminLayout = lazy(() => import('./admin/components/AdminLayout.jsx'))
 const OverviewPage = lazy(() => import('./admin/pages/OverviewPage.jsx'))
-const PlaceholderPage = lazy(() => import('./admin/pages/PlaceholderPage.jsx'))
+const ComplaintsReportsPage = lazy(() => import('./admin/pages/ComplaintsReportsPage.jsx'))
+const AiMonitoringPage = lazy(() => import('./admin/pages/AiMonitoringPage.jsx'))
+const SettingsPage = lazy(() => import('./admin/pages/SettingsPage.jsx'))
 const UserManagementPage = lazy(() => import('./admin/pages/UserManagementPage.jsx'))
 const PropertyOwnersPage = lazy(() => import('./admin/pages/PropertyOwnersPage.jsx'))
 const PropertyListingsPage = lazy(() => import('./admin/pages/PropertyListingsPage.jsx'))
@@ -34,9 +36,9 @@ function AppRoutes() {
             <Route path="payments" element={<PaymentManagementPage />} />
             <Route path="viewings" element={<ViewingManagementPage />} />
             <Route path="maintenance" element={<MaintenanceManagementPage />} />
-            <Route path="complaints-reports" element={<PlaceholderPage />} />
-            <Route path="ai-monitoring" element={<PlaceholderPage />} />
-            <Route path="settings" element={<PlaceholderPage />} />
+            <Route path="complaints-reports" element={<ComplaintsReportsPage />} />
+            <Route path="ai-monitoring" element={<AiMonitoringPage />} />
+            <Route path="settings" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

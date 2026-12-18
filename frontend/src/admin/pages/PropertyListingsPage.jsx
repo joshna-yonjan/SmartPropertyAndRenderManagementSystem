@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import {
   ArrowUpDown,
   Bath,
@@ -63,7 +64,8 @@ function PropertyListingsPage() {
   const [approvalFilter, setApprovalFilter] = useState('all')
   const [sortBy, setSortBy] = useState('submitted-newest')
   const [page, setPage] = useState(1)
-  const [modal, setModal] = useState(null)
+  const { state } = useLocation()
+  const [modal, setModal] = useState(state?.listingId ? { type: 'details', listingId: state.listingId } : null)
   const [rejectionReason, setRejectionReason] = useState('')
 
   const filteredListings = useMemo(() => {

@@ -14,7 +14,8 @@ import {
 import { useMemo, useState } from 'react'
 import DataTable from '../components/DataTable.jsx'
 import StatCard from '../components/StatCard.jsx'
-import { initialMockUsers } from '../data/userManagementMockData.js'
+import { useLocation } from 'react-router-dom'
+import useAdminMockData from '../context/useAdminMockData.js'
 
 const pageSize = 8
 const roleLabels = {
@@ -35,12 +36,13 @@ function formatRegistrationDate(date) {
 }
 
 function UserManagementPage() {
-  const [users, setUsers] = useState(initialMockUsers)
+  const { users, setUsers } = useAdminMockData()
+  const { state } = useLocation()
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
   const [page, setPage] = useState(1)
-  const [viewingUserId, setViewingUserId] = useState(null)
+  const [viewingUserId, setViewingUserId] = useState(state?.userId ?? null)
   const [pendingAction, setPendingAction] = useState(null)
 
   const filteredUsers = useMemo(() => {

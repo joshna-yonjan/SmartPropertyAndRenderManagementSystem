@@ -1,3 +1,5 @@
+import useAdminMockData from '../context/useAdminMockData.js'
+import { syncScan } from '../data/aiMockData.js'
 import {
   AlertTriangle,
   CalendarDays,
@@ -91,7 +93,8 @@ function getAcceptanceLabel(status) {
 }
 
 function RentalAgreementsPage() {
-  const [agreements, setAgreements] = useState(initialMockRentalAgreements)
+  const { aiRequests } = useAdminMockData()
+  const [agreements, setAgreements] = useState(() => initialMockRentalAgreements.map(a => syncScan(a, aiRequests)))
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const [scanFilter, setScanFilter] = useState('all')
