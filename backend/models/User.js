@@ -28,6 +28,13 @@ const userSchema = new mongoose.Schema(
       default: "tenant",
     },
 
+    status: {
+      type: String,
+      enum: ["active", "suspended", "disabled"],
+      required: true,
+      default: "active",
+    },
+
     isVerified: {
       type: Boolean,
       default: false,
@@ -40,6 +47,12 @@ const userSchema = new mongoose.Schema(
   },
   {
     timestamps: true,
+    toJSON: {
+      transform(_doc, result) {
+        delete result.password;
+        return result;
+      },
+    },
   },
 );
 

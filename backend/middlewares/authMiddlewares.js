@@ -1,37 +1,33 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// Verify logged-in user
 const authMiddleware = async (req, res, next) => {
-  try {
-    const authorization = req.headers.authorization;
-
-    if (!authorization || !authorization.startsWith("Bearer ")) {
-      return res.status(401).json({
-        message: "Authentication required",
-      });
-    }
-
-    const token = authorization.split(" ")[1];
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
-    const user = await User.findById(decoded.id);
-
-    if (!user) {
-      return res.status(401).json({
-        message: "User not found",
-      });
-    }
-
-    req.user = user;
-
-    next();
-  } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token",
-    });
+  const match = /^Bearer +([^\s]+)$/i.exec(req.get("authorization") || "");
+  if (!match) {
+    return res.status(401).json({ message: "Bearer token required" });
   }
+
+  let claims;
+  try {
+    claims = jwt.verify(match[1], process.env.JWT_SECRET, { algorithms: ["HS256"] });
+  } catch (error) {
+    if (!(error instanceof jwt.JsonWebTokenError)) throw error;
+    const message = error instanceof jwt.TokenExpiredError ? "Token expired" : "Invalid token";
+    return res.status(401).json({ message });
+  }
+  if (!Number.isFinite(claims?.exp) || typeof claims.id !== "string" ||
+      !/^[a-f0-9]{24}$/i.test(claims.id)) {
+    return res.status(401).json({ message: "Invalid token" });
+  }
+
+  // Load current permissions on every request, including after a role change.
+  const user = await User.findById(claims.id);
+  if (!user) return res.status(401).json({ message: "Invalid token" });
+  if (user.status !== "active") {
+    return res.status(403).json({ message: "Account unavailable" });
+  }
+  req.user = user;
+  next();
 };
 
 // Role-Based Access Control
